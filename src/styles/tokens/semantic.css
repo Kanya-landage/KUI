@@ -1,0 +1,144 @@
+/* =========================================
+   KUI - Tier 2: Semantic
+   -----------------------------------------
+   Role-based aliases that map intent -> primitives.
+   This is the ONLY tier that changes between themes.
+
+   RULES
+   - Every value must reference a primitive. No literals.
+   - Components consume semantic tokens or component tokens, never primitives.
+   ========================================= */
+
+/* -----------------------------------------
+   Light theme (default)
+   ----------------------------------------- */
+:root {
+  color-scheme: light;
+
+  /* Action */
+  --kui-color-primary: var(--kui-blue-600);
+  --kui-color-primary-hover: var(--kui-blue-700);
+  --kui-color-primary-foreground: var(--kui-white);
+
+  --kui-color-secondary: var(--kui-slate-500);
+  --kui-color-secondary-hover: var(--kui-slate-600);
+  --kui-color-secondary-foreground: var(--kui-white);
+
+  /* Status */
+  --kui-color-success: var(--kui-green-600);
+  --kui-color-success-hover: var(--kui-green-700);
+  --kui-color-success-foreground: var(--kui-white);
+
+  --kui-color-danger: var(--kui-red-600);
+  --kui-color-danger-hover: var(--kui-red-700);
+  --kui-color-danger-foreground: var(--kui-white);
+
+  --kui-color-warning: var(--kui-amber-600);
+  --kui-color-warning-hover: var(--kui-amber-700);
+  --kui-color-warning-foreground: var(--kui-white);
+
+  --kui-color-info: var(--kui-sky-500);
+  --kui-color-info-hover: var(--kui-sky-600);
+  --kui-color-info-foreground: var(--kui-white);
+
+  /* Surfaces & text */
+  --kui-color-background: var(--kui-white);
+  --kui-color-surface: var(--kui-slate-50);
+  --kui-color-surface-elevated: var(--kui-white);
+  --kui-color-text: var(--kui-slate-900);
+  --kui-color-text-muted: var(--kui-slate-500);
+  --kui-color-text-inverse: var(--kui-white);
+  --kui-color-border: var(--kui-slate-200);
+  --kui-color-border-strong: var(--kui-slate-300);
+
+  /* Focus */
+  --kui-focus-ring-offset: 2px;
+  --kui-focus-ring: 0 0 0 3px color-mix(in srgb, var(--kui-color-primary) 25%, transparent);
+}
+
+/* -----------------------------------------
+   Dark theme
+   Only semantic roles are remapped; primitives and scales are untouched.
+   ----------------------------------------- */
+[data-kui-theme="dark"] {
+  color-scheme: dark;
+
+  --kui-color-primary: var(--kui-blue-500);
+  --kui-color-primary-hover: var(--kui-blue-400);
+  --kui-color-primary-foreground: var(--kui-slate-900);
+
+  --kui-color-secondary: var(--kui-slate-400);
+  --kui-color-secondary-hover: var(--kui-slate-300);
+  --kui-color-secondary-foreground: var(--kui-slate-900);
+
+  --kui-color-success: var(--kui-green-500);
+  --kui-color-success-hover: var(--kui-green-400);
+  --kui-color-success-foreground: var(--kui-green-950);
+
+  --kui-color-danger: var(--kui-red-500);
+  --kui-color-danger-hover: var(--kui-red-400);
+  --kui-color-danger-foreground: var(--kui-red-950);
+
+  --kui-color-warning: var(--kui-amber-500);
+  --kui-color-warning-hover: var(--kui-amber-400);
+  --kui-color-warning-foreground: var(--kui-amber-950);
+
+  --kui-color-info: var(--kui-sky-400);
+  --kui-color-info-hover: var(--kui-sky-300);
+  --kui-color-info-foreground: var(--kui-sky-950);
+
+  --kui-color-background: var(--kui-slate-900);
+  --kui-color-surface: var(--kui-slate-800);
+  --kui-color-surface-elevated: var(--kui-slate-700);
+  --kui-color-text: var(--kui-slate-50);
+  --kui-color-text-muted: var(--kui-slate-400);
+  --kui-color-text-inverse: var(--kui-slate-900);
+  --kui-color-border: var(--kui-slate-700);
+  --kui-color-border-strong: var(--kui-slate-600);
+
+  --kui-focus-ring: 0 0 0 3px color-mix(in srgb, var(--kui-color-primary) 30%, transparent);
+}
+
+/* -----------------------------------------
+   High contrast (opt-in via data-kui-contrast="high")
+   ----------------------------------------- */
+[data-kui-contrast="high"] {
+  --kui-color-text: var(--kui-black);
+  --kui-color-text-muted: var(--kui-slate-700);
+  --kui-color-background: var(--kui-white);
+  --kui-color-surface: var(--kui-slate-100);
+  --kui-color-border: var(--kui-slate-500);
+  --kui-color-border-strong: var(--kui-slate-700);
+}
+
+[data-kui-theme="dark"][data-kui-contrast="high"] {
+  --kui-color-text: var(--kui-white);
+  --kui-color-text-muted: var(--kui-slate-200);
+  --kui-color-background: var(--kui-slate-950);
+  --kui-color-surface: var(--kui-slate-800);
+  --kui-color-border: var(--kui-slate-400);
+  --kui-color-border-strong: var(--kui-slate-300);
+}
+
+/* -----------------------------------------
+   High contrast (automatic, OS preference)
+   ----------------------------------------- */
+@media (prefers-contrast: more) {
+  :root {
+    --kui-color-text: var(--kui-black);
+    --kui-color-text-muted: var(--kui-slate-700);
+    --kui-color-background: var(--kui-white);
+    --kui-color-surface: var(--kui-slate-100);
+    --kui-color-border: var(--kui-slate-500);
+    --kui-color-border-strong: var(--kui-slate-700);
+  }
+
+  [data-kui-theme="dark"] {
+    --kui-color-text: var(--kui-white);
+    --kui-color-text-muted: var(--kui-slate-200);
+    --kui-color-background: var(--kui-slate-950);
+    --kui-color-surface: var(--kui-slate-800);
+    --kui-color-border: var(--kui-slate-400);
+    --kui-color-border-strong: var(--kui-slate-300);
+  }
+}

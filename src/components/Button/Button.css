@@ -1,0 +1,204 @@
+/* =========================================
+   KUI Button - Component Styles
+   -----------------------------------------
+   Consumes Tier 3 (component) tokens only.
+   Override a token to restyle - never the selectors.
+   ========================================= */
+
+.kui-button {
+  /* Structural reset - the component must not rely on a global reset */
+  box-sizing: border-box;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  block-size: var(--kui-control-height-md);
+  padding-block: 0;
+  padding-inline: var(--kui-button-padding-inline-md);
+  gap: var(--kui-button-gap-md);
+
+  font-family: var(--kui-button-font-family);
+  font-size: var(--kui-font-size-sm);
+  font-weight: var(--kui-button-font-weight);
+  line-height: var(--kui-button-line-height);
+
+  border: none;
+  border-radius: var(--kui-button-radius);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+
+  transition:
+    background-color var(--kui-button-transition-duration),
+    border-color var(--kui-button-transition-duration),
+    color var(--kui-button-transition-duration),
+    box-shadow var(--kui-button-transition-duration);
+}
+
+/* Focus Ring */
+.kui-button:focus-visible {
+  outline: none;
+  box-shadow: var(--kui-focus-ring);
+}
+
+/* Disabled State */
+.kui-button:disabled {
+  opacity: var(--kui-button-disabled-opacity);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* -----------------------------------------
+   Sizes
+   ----------------------------------------- */
+.kui-button--xs {
+  block-size: var(--kui-control-height-xs);
+  padding-inline: var(--kui-button-padding-inline-xs);
+  font-size: var(--kui-font-size-xs);
+  gap: var(--kui-button-gap-xs);
+}
+
+.kui-button--sm {
+  block-size: var(--kui-control-height-sm);
+  padding-inline: var(--kui-button-padding-inline-sm);
+  font-size: var(--kui-font-size-sm);
+  gap: var(--kui-button-gap-sm);
+}
+
+.kui-button--md {
+  block-size: var(--kui-control-height-md);
+  padding-inline: var(--kui-button-padding-inline-md);
+  font-size: var(--kui-font-size-sm);
+  gap: var(--kui-button-gap-md);
+}
+
+.kui-button--lg {
+  block-size: var(--kui-control-height-lg);
+  padding-inline: var(--kui-button-padding-inline-lg);
+  font-size: var(--kui-font-size-md);
+  gap: var(--kui-button-gap-lg);
+}
+
+/* -----------------------------------------
+   Variants
+   ----------------------------------------- */
+.kui-button--primary {
+  --kui-button-spinner: var(--kui-button-primary-spinner);
+
+  background-color: var(--kui-button-primary-bg);
+  color: var(--kui-button-primary-fg);
+}
+
+.kui-button--primary:hover:not(:disabled),
+.kui-button--primary:active:not(:disabled) {
+  background-color: var(--kui-button-primary-bg-hover);
+}
+
+.kui-button--secondary {
+  --kui-button-spinner: var(--kui-button-secondary-spinner);
+
+  background-color: var(--kui-button-secondary-bg);
+  color: var(--kui-button-secondary-fg);
+}
+
+.kui-button--secondary:hover:not(:disabled),
+.kui-button--secondary:active:not(:disabled) {
+  background-color: var(--kui-button-secondary-bg-hover);
+}
+
+.kui-button--outline {
+  --kui-button-spinner: var(--kui-button-outline-spinner);
+
+  background-color: var(--kui-button-outline-bg);
+  border: 1px solid var(--kui-button-outline-border);
+  color: var(--kui-button-outline-fg);
+}
+
+.kui-button--outline:hover:not(:disabled) {
+  background-color: var(--kui-button-outline-bg-hover);
+  border-color: var(--kui-button-outline-border-hover);
+}
+
+.kui-button--ghost {
+  --kui-button-spinner: var(--kui-button-ghost-spinner);
+
+  background-color: var(--kui-button-ghost-bg);
+  color: var(--kui-button-ghost-fg);
+}
+
+.kui-button--ghost:hover:not(:disabled) {
+  background-color: var(--kui-button-ghost-bg-hover);
+}
+
+.kui-button--danger {
+  --kui-button-spinner: var(--kui-button-danger-spinner);
+
+  background-color: var(--kui-button-danger-bg);
+  color: var(--kui-button-danger-fg);
+}
+
+.kui-button--danger:hover:not(:disabled),
+.kui-button--danger:active:not(:disabled) {
+  background-color: var(--kui-button-danger-bg-hover);
+}
+
+/* -----------------------------------------
+   Full Width
+   ----------------------------------------- */
+.kui-button--full-width {
+  inline-size: 100%;
+}
+
+/* -----------------------------------------
+   Loading State
+   The label is made transparent, but keeps its box and accessible name.
+   The spinner uses an explicit variant colour because `currentColor`
+   would inherit the transparent label colour.
+   ----------------------------------------- */
+.kui-button--loading {
+  position: relative;
+  color: transparent;
+}
+
+.kui-button--loading::after {
+  content: '';
+  position: absolute;
+  inline-size: 1em;
+  block-size: 1em;
+  border: 2px solid var(--kui-button-spinner);
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: kui-spin var(--kui-button-spinner-duration) linear infinite;
+}
+
+@keyframes kui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* -----------------------------------------
+   Icon Only
+   ----------------------------------------- */
+.kui-button--icon-only {
+  padding-inline: 0;
+  inline-size: var(--kui-control-height-md);
+  block-size: var(--kui-control-height-md);
+}
+
+.kui-button--icon-only.kui-button--xs {
+  inline-size: var(--kui-control-height-xs);
+  block-size: var(--kui-control-height-xs);
+}
+
+.kui-button--icon-only.kui-button--sm {
+  inline-size: var(--kui-control-height-sm);
+  block-size: var(--kui-control-height-sm);
+}
+
+.kui-button--icon-only.kui-button--lg {
+  inline-size: var(--kui-control-height-lg);
+  block-size: var(--kui-control-height-lg);
+}

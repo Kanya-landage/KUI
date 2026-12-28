@@ -1,0 +1,10 @@
+/* =========================================
+   KUI - Design Token Entry
+   -----------------------------------------
+   Import order is intentional and mirrors the dependency direction:
+   primitives -> semantic -> component.
+   ========================================= */
+
+@import './primitives.css';
+@import './semantic.css';
+@import './components.css';

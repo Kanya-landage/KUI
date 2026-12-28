@@ -1,0 +1,97 @@
+/* =========================================
+   KUI - Tier 3: Component tokens
+   -----------------------------------------
+   The public styling API for each component. Consumers override THESE
+   tokens to customise a component without touching its selectors.
+
+   RULES
+   - Component tokens reference semantic tokens (or another component token).
+   - Component CSS references component tokens only.
+   ========================================= */
+
+:root {
+  /* -----------------------------------------
+     Shared control sizing (used by all form controls)
+     ----------------------------------------- */
+  --kui-control-height-xs: 1.5rem;  /* 24px */
+  --kui-control-height-sm: 2rem;    /* 32px */
+  --kui-control-height-md: 2.5rem;  /* 40px */
+  --kui-control-height-lg: 3rem;    /* 48px */
+
+  /* -----------------------------------------
+     Button - structure
+     ----------------------------------------- */
+  --kui-button-radius: var(--kui-radius-md);
+  --kui-button-font-family: var(--kui-font-family-sans);
+  --kui-button-font-weight: var(--kui-font-weight-medium);
+  --kui-button-line-height: var(--kui-line-height-normal);
+  --kui-button-transition-duration: var(--kui-transition-fast);
+  --kui-button-spinner-duration: 0.6s;
+
+  --kui-button-gap-xs: var(--kui-spacing-1);
+  --kui-button-gap-sm: var(--kui-spacing-1);
+  --kui-button-gap-md: var(--kui-spacing-2);
+  --kui-button-gap-lg: var(--kui-spacing-2);
+
+  --kui-button-padding-inline-xs: var(--kui-spacing-2);
+  --kui-button-padding-inline-sm: var(--kui-spacing-3);
+  --kui-button-padding-inline-md: var(--kui-spacing-4);
+  --kui-button-padding-inline-lg: var(--kui-spacing-5);
+
+  /* -----------------------------------------
+     Button - variant contract
+     Each variant exposes background / foreground / border states.
+     ----------------------------------------- */
+  --kui-button-primary-bg: var(--kui-color-primary);
+  --kui-button-primary-bg-hover: var(--kui-color-primary-hover);
+  --kui-button-primary-fg: var(--kui-color-primary-foreground);
+
+  --kui-button-secondary-bg: var(--kui-color-secondary);
+  --kui-button-secondary-bg-hover: var(--kui-color-secondary-hover);
+  --kui-button-secondary-fg: var(--kui-color-secondary-foreground);
+
+  --kui-button-outline-bg: transparent;
+  --kui-button-outline-bg-hover: var(--kui-color-surface);
+  --kui-button-outline-fg: var(--kui-color-text);
+  --kui-button-outline-border: var(--kui-color-border);
+  --kui-button-outline-border-hover: var(--kui-color-border-strong);
+
+  --kui-button-ghost-bg: transparent;
+  --kui-button-ghost-bg-hover: var(--kui-color-surface);
+  --kui-button-ghost-fg: var(--kui-color-text);
+
+  --kui-button-danger-bg: var(--kui-color-danger);
+  --kui-button-danger-bg-hover: var(--kui-color-danger-hover);
+  --kui-button-danger-fg: var(--kui-color-danger-foreground);
+
+  /* -----------------------------------------
+     Button - loading indicator
+     Explicit colours because the label is made transparent while loading.
+     ----------------------------------------- */
+  --kui-button-primary-spinner: var(--kui-button-primary-fg);
+  --kui-button-secondary-spinner: var(--kui-button-secondary-fg);
+  --kui-button-outline-spinner: var(--kui-button-outline-fg);
+  --kui-button-ghost-spinner: var(--kui-button-ghost-fg);
+  --kui-button-danger-spinner: var(--kui-button-danger-fg);
+
+  /* -----------------------------------------
+     Button - disabled
+     ----------------------------------------- */
+  --kui-button-disabled-opacity: 0.5;
+}
+
+/* -----------------------------------------
+   Density: compact
+   Apply data-kui-density="compact" on any ancestor to tighten controls.
+   ----------------------------------------- */
+[data-kui-density="compact"] {
+  --kui-control-height-xs: 1.25rem;  /* 20px */
+  --kui-control-height-sm: 1.75rem;  /* 28px */
+  --kui-control-height-md: 2rem;     /* 32px */
+  --kui-control-height-lg: 2.5rem;   /* 40px */
+
+  --kui-button-padding-inline-xs: var(--kui-spacing-1);
+  --kui-button-padding-inline-sm: var(--kui-spacing-2);
+  --kui-button-padding-inline-md: var(--kui-spacing-3);
+  --kui-button-padding-inline-lg: var(--kui-spacing-4);
+}

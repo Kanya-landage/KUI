@@ -1,0 +1,156 @@
+/* =========================================
+   KUI - Tier 1: Primitives
+   -----------------------------------------
+   Raw, theme-independent values: colour ramps and numeric scales.
+
+   RULES
+   - Primitives are the only place a literal value (hex, px, rem) lives.
+   - Components must NEVER consume primitives directly.
+   - Primitives are never redefined per theme (light/dark/high-contrast).
+   ========================================= */
+
+:root {
+  /* -----------------------------------------
+     Colour ramps
+     ----------------------------------------- */
+
+  /* Base */
+  --kui-white: #ffffff;
+  --kui-black: #000000;
+
+  /* Blue - brand / action */
+  --kui-blue-50: #eff6ff;
+  --kui-blue-400: #60a5fa;
+  --kui-blue-500: #3b82f6;
+  --kui-blue-600: #2563eb;
+  --kui-blue-700: #1d4ed8;
+
+  /* Slate - neutral */
+  --kui-slate-50: #f8fafc;
+  --kui-slate-100: #f1f5f9;
+  --kui-slate-200: #e2e8f0;
+  --kui-slate-300: #cbd5e1;
+  --kui-slate-400: #94a3b8;
+  --kui-slate-500: #64748b;
+  --kui-slate-600: #475569;
+  --kui-slate-700: #334155;
+  --kui-slate-800: #1e293b;
+  --kui-slate-900: #0f172a;
+  --kui-slate-950: #020617;
+
+  /* Green - success */
+  --kui-green-400: #4ade80;
+  --kui-green-500: #22c55e;
+  --kui-green-600: #16a34a;
+  --kui-green-700: #15803d;
+  --kui-green-950: #052e16;
+
+  /* Red - danger */
+  --kui-red-400: #f87171;
+  --kui-red-500: #ef4444;
+  --kui-red-600: #dc2626;
+  --kui-red-700: #b91c1c;
+  --kui-red-950: #450a0a;
+
+  /* Amber - warning */
+  --kui-amber-400: #fbbf24;
+  --kui-amber-500: #f59e0b;
+  --kui-amber-600: #d97706;
+  --kui-amber-700: #b45309;
+  --kui-amber-950: #451a03;
+
+  /* Sky - info */
+  --kui-sky-300: #7dd3fc;
+  --kui-sky-400: #38bdf8;
+  --kui-sky-500: #0ea5e9;
+  --kui-sky-600: #0284c7;
+  --kui-sky-950: #0c1b2a;
+
+  /* -----------------------------------------
+     Typography scale
+     ----------------------------------------- */
+  --kui-font-family-sans: Inter, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+  --kui-font-family-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  --kui-font-size-xs: 0.75rem;   /* 12px */
+  --kui-font-size-sm: 0.875rem;  /* 14px */
+  --kui-font-size-md: 1rem;      /* 16px */
+  --kui-font-size-lg: 1.125rem;  /* 18px */
+  --kui-font-size-xl: 1.25rem;   /* 20px */
+  --kui-font-size-2xl: 1.5rem;   /* 24px */
+  --kui-font-size-3xl: 1.875rem; /* 30px */
+  --kui-font-size-4xl: 2.25rem;  /* 36px */
+
+  --kui-font-weight-normal: 400;
+  --kui-font-weight-medium: 500;
+  --kui-font-weight-semibold: 600;
+  --kui-font-weight-bold: 700;
+
+  --kui-line-height-tight: 1.25;
+  --kui-line-height-normal: 1.5;
+  --kui-line-height-relaxed: 1.75;
+
+  /* -----------------------------------------
+     Spacing scale (4px base)
+     ----------------------------------------- */
+  --kui-spacing-0: 0;
+  --kui-spacing-1: 0.25rem;  /* 4px */
+  --kui-spacing-2: 0.5rem;   /* 8px */
+  --kui-spacing-3: 0.75rem;  /* 12px */
+  --kui-spacing-4: 1rem;     /* 16px */
+  --kui-spacing-5: 1.25rem;  /* 20px */
+  --kui-spacing-6: 1.5rem;   /* 24px */
+  --kui-spacing-8: 2rem;     /* 32px */
+  --kui-spacing-10: 2.5rem;  /* 40px */
+  --kui-spacing-12: 3rem;    /* 48px */
+  --kui-spacing-16: 4rem;    /* 64px */
+  --kui-spacing-20: 5rem;    /* 80px */
+
+  /* -----------------------------------------
+     Radius scale
+     ----------------------------------------- */
+  --kui-radius-none: 0;
+  --kui-radius-sm: 0.25rem;   /* 4px */
+  --kui-radius-md: 0.5rem;    /* 8px */
+  --kui-radius-lg: 0.75rem;   /* 12px */
+  --kui-radius-xl: 1rem;      /* 16px */
+  --kui-radius-2xl: 1.5rem;   /* 24px */
+  --kui-radius-full: 9999px;
+
+  /* -----------------------------------------
+     Elevation
+     ----------------------------------------- */
+  --kui-shadow-none: none;
+  --kui-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --kui-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --kui-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --kui-shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+  /* -----------------------------------------
+     Motion
+     Durations are separated from easing so reduced-motion can neutralise
+     every transition by overriding three tokens - regardless of whether a
+     component is rendered inside .kui-root.
+     ----------------------------------------- */
+  --kui-duration-fast: 150ms;
+  --kui-duration-normal: 200ms;
+  --kui-duration-slow: 300ms;
+
+  --kui-easing-standard: ease;
+
+  --kui-transition-fast: var(--kui-duration-fast) var(--kui-easing-standard);
+  --kui-transition-normal: var(--kui-duration-normal) var(--kui-easing-standard);
+  --kui-transition-slow: var(--kui-duration-slow) var(--kui-easing-standard);
+
+  /* -----------------------------------------
+     Layering
+     ----------------------------------------- */
+  --kui-z-index-dropdown: 100;
+  --kui-z-index-sticky: 200;
+  --kui-z-index-fixed: 300;
+  --kui-z-index-modal-backdrop: 400;
+  --kui-z-index-modal: 500;
+  --kui-z-index-popover: 600;
+  --kui-z-index-tooltip: 700;
+}
