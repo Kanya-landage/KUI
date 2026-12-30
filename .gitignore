@@ -36,3 +36,5 @@ storybook-static/
 
 # Debug logs
 *.log
+
+*storybook.log

@@ -12,7 +12,7 @@ export { Button };
 export type { ButtonProps } from './components/Button';
 
 // Version
-export const VERSION = '0.0.1';
+export const VERSION: string = __KUI_VERSION__;
 
 // Default export for vite-plugin-dts insertTypesEntry
 const Kui = {

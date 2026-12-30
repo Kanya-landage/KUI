@@ -1,5 +1,9 @@
 # KUI
 
+[![CI](https://github.com/Kanya-landage/KUI/actions/workflows/ci.yml/badge.svg)](https://github.com/Kanya-landage/KUI/actions/workflows/ci.yml)
+[![codecov](https://codecov.io/gh/Kanya-landage/KUI/graph/badge.svg)](https://codecov.io/gh/Kanya-landage/KUI)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A modern, accessible React component library built on **CSS custom properties** — no runtime styling, no CSS-in-JS, no utility framework.
 
 - **ESM only** — optimised for modern bundlers
@@ -22,6 +26,19 @@ A modern, accessible React component library built on **CSS custom properties** 
 | Node (for building the library) | `>= 20.19.0` |
 
 `react` and `react-dom` are **peer dependencies** — they are never bundled.
+
+---
+
+## Storybook
+
+Component documentation with interactive controls, light/dark and high-contrast toggles, and automated accessibility checks.
+
+```bash
+npm run storybook        # dev server on http://localhost:6006
+npm run build-storybook  # static build into storybook-static/
+npm test                 # run every story (incl. interaction tests) in headless Chromium
+npm run test:coverage    # same, with a coverage report
+```
 
 ---
 
